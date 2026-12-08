@@ -25,6 +25,42 @@ Scenarios can be run in two ways:
 
 Matchups can be further configured to control randomness (including a "most likely" mode for repeatable, expected results), friendly fire between allied participants, and counter strikes. Modifiers, such as buffs or special abilities, can be attached to participants, damage sources, mitigators, or an entire scenario and can activate at different phases of a fight based on configured chances, conditions, and durations. The analyzer that resolves matchups can also be replaced with a custom implementation if the standard strike resolution does not fit a game's needs.
 
+### Example
+
+```csharp
+services.AddSingleton<IDamageEvaluator, MyDamageEvaluator>(); // Required: your damage type rules
+services.AddEngagementSystem();
+
+public class Sword : IDamageSource
+{
+    public string TypeId => "slashing";
+
+    public DamageSourceComposition GetComposition() => new()
+    {
+        StrikeRange = new MinMax<float>(0f, 2f),
+        DamageRange = new MinMax<float>(8f, 12f),
+        CriticalChance = 0.1f,
+        CriticalMultiplier = new MinMax<float>(1.5f, 2f)
+    };
+}
+
+// Run once and report every strike
+var report = engagementSystem.AssessEngagement(scenario => scenario
+    .WithMatchup(new Sword(), new PlateArmor(), distance: 1f));
+
+report.ForEachStrike(strike => Console.WriteLine($"{strike.TrueDamage} damage ({strike.Classification})"));
+
+// Or run many times to estimate who is favored
+var knight = new EngagementParticipant(ownerId: 1, damageSources: [new Sword()], mitigators: [new PlateArmor()]);
+var archer = new EngagementParticipant(ownerId: 2, damageSources: [new Longbow()], mitigators: [new LeatherArmor()]);
+
+var prediction = engagementSystem.PredictEngagement(
+    scenario => scenario.WithMatchup(archer, knight, distance: 10f),
+    new ScenarioPredictionOptions { SampleAmount = 100 });
+```
+
+See the [repository README](https://github.com/OpenSourceKingdom/OSK.Petra.Engagements) for how strikes are resolved, matchup options, and modifiers.
+
 ### Godot
 
 The Godot integration provides a `DamageEvaluator` node that can be configured in the Godot editor with a damage effectiveness resource, defining how effective each damage source type is against each mitigator type along with default values for anything not configured.

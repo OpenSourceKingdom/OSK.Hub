@@ -3,8 +3,6 @@
   pages:
     - page-id: Overview
       url: /docs/systems/petra/overview
-    - page-id: Framework
-      url: /docs/systems/petra/framework
     - page-id: dependency-injection
       title: Dependency Injection
       url: /docs/systems/petra/dependency-injection
@@ -34,6 +32,9 @@
       url: /docs/systems/petra/acquisitions
     - page-id: Engagements
       url: /docs/systems/petra/engagements
+    - page-id: Framework
+      title: Framework (Engine Integrations)
+      url: /docs/systems/petra/framework
     - page-id: Roadmap
       url: /docs/systems/petra/roadmap
 

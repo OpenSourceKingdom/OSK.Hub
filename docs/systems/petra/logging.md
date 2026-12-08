@@ -1,4 +1,4 @@
-w---
+---
 layout: default
 section-id: petra
 page-id: Logging
@@ -14,6 +14,34 @@ page-id: Logging
 ## Summary
 
 Logging is a useful tool to provide diagnostic and other information for an application and game engines are no different. In order to utilize standard .NET logging, Petra injects a logger provider that allows for consumers to add in separate `ILogSink` to record a log message. It also provides access to a log collector that can be configured for retaining logs to a certain limit, which can be accessed through dependency injection - `ILogCollector`. This can be useful in scenarios where a game might want event or similar logs to be displayable during runtime.
+
+### Example
+
+```csharp
+services.AddLogging(logging => logging.AddPetraLogging(options =>
+{
+    options.MaxLogRetentionCapacity = 500;               // The collector keeps no logs unless this is set
+    options.LogRetentionPeriod = TimeSpan.FromMinutes(10);
+}));
+
+// Every registered sink receives each log entry
+services.AddSingleton<ILogSink, FileLogSink>();
+
+public class FileLogSink : ILogSink
+{
+    public void Log(LogEntry entry)
+    {
+        File.AppendAllText("game.log", $"[{entry.TimeStamp:T}] {entry.LogLevel} {entry.Category}: {entry.Message}{Environment.NewLine}");
+    }
+}
+
+// Later, e.g. for an in-game console
+var page = logCollector.GetLogEntries(skip: 0, take: 50);
+foreach (var entry in page.Data)
+{
+    console.AddLine(entry.Message);
+}
+```
 
 ### Godot Integration
 

@@ -68,6 +68,48 @@ The device extensions serves primarily to define concrete and/or base implementa
 - Device descriptors for Keyboard, Mouse, and Gamepads. Further support for inputs will be added as the need requires.
 - Defined base classes for `Digital` (0 or 1), `Analog` (0 to 1, continuous input), and `Pointer`.
 
+### Example
+
+Actions are plain methods on a class you register in DI. Any public `void` method taking an `IInputEventContext` becomes an action, triggered on `InputPhase.Start` unless `[InputAction]` says otherwise.
+
+```csharp
+public class OnFootActions(IPlayerController player)
+{
+    public void Jump(IInputEventContext context)
+    {
+        player.Jump(context.UserId);
+    }
+
+    [InputAction(ActionName = "Fire", TriggerPhases = new[] { InputPhase.Start, InputPhase.Active })]
+    public void Shoot(IInputEventContext context)
+    {
+        player.Fire(context.UserId);
+    }
+}
+
+services.AddSingleton<OnFootActions>();
+services.AddInputSystem(input => input.WithDeviceProvider<MyDeviceProvider>()); // Device providers come from the engine integration
+
+// spaceKey/ctrlKey are inputs from your device provider's keyboard descriptor
+var configuration = InputSystemConfigurationFactory.Create(config => config
+    .WithJoinPolicy(new InputSystemJoinPolicy { MaxUsers = 1 })
+    .WithDefinition<OnFootActions>("OnFoot", definition => definition
+        .MakeDefault()
+        .WithScheme("Keyboard", scheme => scheme
+            .MakeDefault()
+            .WithMap(DeviceIdentities.GenericKeyboard, spaceKey, "Jump")
+            .WithMap(DeviceIdentities.GenericKeyboard, ctrlKey, "Fire"))));
+
+var inputSystem = serviceProvider.GetRequiredService<IInputSystem>();
+await inputSystem.InitializeAsync(configuration);
+
+// Every frame
+inputSystem.Update(deltaTime);
+
+// The engine integration turns engine input events into notifications
+inputSystem.Notifier.Notify(deviceInputNotification);
+```
+
 ## Engine Support
 
 ### Godot
