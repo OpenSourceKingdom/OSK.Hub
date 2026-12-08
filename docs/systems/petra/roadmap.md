@@ -44,3 +44,9 @@ Petra has on-going development and will eventually encompass a large swath of ga
 
 - **In-App Purchasing** — unified game store logic for engine agnostic APIs
 - **Game AI** — More a defining category, but aspects of smart opponent are being considered
+
+### 💭 Under Consideration
+
+Ideas being weighed that are not yet committed to.
+
+- **Repository Consolidation** — Moving the Petra libraries and their engine integrations from separate repositories into a single repository, to make the codebase easier to browse, contribute to, and change across libraries. Packages would continue to be published individually, so this would not change how they are consumed.
