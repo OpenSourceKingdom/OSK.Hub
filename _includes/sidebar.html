@@ -31,7 +31,7 @@
      background: #f1f3f5;
    }
 
-  .sidebar > ul {
+  .sidebar-menu > ul {
      list-style: none;
      margin: 0;
      padding: 0;
@@ -42,7 +42,7 @@
      Normal top-level pages
      -------------------------------- */
 
-  .sidebar > ul > li > a {
+  .sidebar-menu > ul > li > a {
     display: block;
     padding: 8px 20px;
     color: #495057;
@@ -52,12 +52,12 @@
     transition: background 0.15s, color 0.15s;
   }
 
-  .sidebar > ul > li > a:hover {
+  .sidebar-menu > ul > li > a:hover {
     background: #e9ecef;
     color: #212529;
   }
 
-  .sidebar > ul > li.active > a {
+  .sidebar-menu > ul > li.active > a {
     background: #dbeafe;
     color: #1d4ed8;
     border-left-color: #2563eb;
@@ -177,9 +177,53 @@
   .sidebar li.sidebar-group > ul li.active a::before {
     color: #3b82f6;
   }
+
+  /* --------------------------------
+     Mobile: the sidebar collapses into a menu above the content
+     -------------------------------- */
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar {
+      width: auto;
+      min-width: 0;
+      padding: 0;
+      border-right: none;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    .sidebar-header,
+    .sidebar-title {
+      display: none;
+    }
+
+    .sidebar-toggle {
+      display: list-item;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #495057;
+      cursor: pointer;
+    }
+
+    .sidebar li.sidebar-group > ul li a,
+    .sidebar-menu > ul > li > a,
+    .sidebar li.sidebar-group > a.sidebar-group-title {
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+  }
 </style>
 
 <nav class="sidebar">
+  <details class="sidebar-menu" open>
+  <summary class="sidebar-toggle">
+    {{ section.title }}
+  </summary>
+
   <div class="sidebar-header">
     {{ section.header | default: "Content" }}
   </div>
@@ -223,6 +267,14 @@
 
     {% endfor %}
   </ul>
+  </details>
 </nav>
+
+<script>
+  // Starts open so the menu still works without JavaScript; on small screens it collapses so the page content comes first
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    document.querySelector('.sidebar-menu').open = false;
+  }
+</script>
 
 {% endif %}

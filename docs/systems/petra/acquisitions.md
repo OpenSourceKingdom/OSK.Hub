@@ -19,6 +19,49 @@ The core concept is that of an `AcquisitionHub` returning requests for an acquis
 
 The core `IAcquisitionSystem` needs to be updated per frame but it manages acquisitions of all the hubs that have been used with it.
 
+### Example
+
+You provide the hub and what it offers. Costs and build times come from optional `IAcquisitionCostProvider` and `IAcquisitionHoldProvider` implementations on each definition's configuration.
+
+```csharp
+services.AddAcquisitions();
+
+public class Barracks(int ownerId, IEnumerable<IAcquisitionDefinition> units) : IAcquisitionHub
+{
+    public int OwnerId => ownerId;
+    public Guid Id { get; } = Guid.NewGuid();
+    public Guid GroupId => Id;
+    public AcquisitionHubConfiguration Configuration { get; } = new() { MaxPendingAcquisitions = 5 };
+
+    public IEnumerable<IAcquisitionDefinition> GetAcquisitions() => units;
+
+    public void ProcessAcquisition(AcquisitionCompleteContext context)
+    {
+        if (context.Success)
+        {
+            // Spawn context.Acquireable for context.Acquirer
+        }
+    }
+}
+
+acquisitionSystem.AddHub(barracks, new AcquisitionHubState { HubId = barracks.Id });
+
+// A view is what this hub offers this acquirer right now, e.g. for a build menu
+var view = acquisitionSystem.GetAcquisitionView(barracks, player);
+view.Update(playerBank); // Refreshes availability and affordability against the player's provisions
+
+var infantry = view.Acquisitions.OfType<IAcquisitionChoice>().First();
+var result = infantry.InitiateAcquisition(playerBank);
+if (result.Success)
+{
+    // The system checks affordability but does not spend; deduct the cost yourself
+    playerBank.Expend(result.ExpenditureSummary.Details.Values.Select(detail => new Provision(detail.Id, detail.RequiredAmount)));
+}
+
+// Every frame: advances holds such as build timers, then calls ProcessAcquisition
+acquisitionSystem.Update(deltaTime);
+```
+
 
 ### Godot 
 

@@ -21,6 +21,29 @@ The core component is the `ProvisionCalculator` which is able to perform these c
 
 Furthermore, a `ProvisionSet` can be utilized to handle multiple different provisions simultaneously. Essentially acting as a resource bank, provision sets can be used to compare player economies, purchases or transactions spanning multiple provisions at once (e.g. gold, lumber, etc.), and more.
 
+### Example
+
+```csharp
+var gold = Guid.NewGuid();
+var lumber = Guid.NewGuid();
+
+var bank = new ProvisionSet(new Provision(gold, 150), new Provision(lumber, 20));
+Provision[] barracksCost = [new Provision(gold, 100), new Provision(lumber, 25)];
+
+// Only expends from the bank when every provision is sufficient
+if (!bank.TryExpend(barracksCost, out var summary))
+{
+    foreach (var detail in summary.Details.Values.Where(detail => !detail.Sufficient))
+    {
+        Console.WriteLine($"{detail.Id}: need {detail.OutstandingAmount} more"); // Lumber is 5 short
+    }
+}
+
+// Refund half of the cost when a purchase is canceled
+var refund = ProvisionCalculator.CalculateMultiplierAdjustedRecovery(barracksCost, 0.5f);
+bank.Add(refund.RecoveredProvisions.Values);
+```
+
 ### Godot Integration
 
 The godot provision integration serves primarily as a shared data configuration library for provisions that can be used within a godot game application. The following are key components to the integration library:

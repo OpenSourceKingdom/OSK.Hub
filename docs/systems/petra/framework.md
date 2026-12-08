@@ -6,6 +6,8 @@ page-id: Framework
 
 # Framework
 
+> **Scope:** This page only applies when using Petra's engine integration packages (`OSK.Petra.{EngineName}.*`). The core `OSK.Petra.*` libraries do not need any of this setup.
+
 ### Links
 *Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Framework-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Framework)
 
@@ -33,6 +35,7 @@ Petra expects a build target file that will inject code into Godot projects for 
 
 A .targets file should be added to any Petra godot project expecting to be injected via the build process:
 
+```xml
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
 	<ItemGroup Condition="Exists('$(ProjectDir)project.godot')">
@@ -43,6 +46,7 @@ A .targets file should be added to any Petra godot project expecting to be injec
 	</ItemGroup>
 
 </Project>
+```
 
 The build target will utilize any package added to a Godot application to inject the needed code for Godot functionality.
 

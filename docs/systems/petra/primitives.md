@@ -18,3 +18,23 @@ Primitives is not currently an agnostic library, but an engine specific integrat
 ### Godot Integration
 
 The Godot integraion provides a way to create Timespans, automatic Guid identifiers, and various nullable style data types.
+
+#### Example
+
+```csharp
+public partial class Spawner : Node
+{
+    [Export] public GuidIdentifier SpawnerId { get; set; }    // Generated once in the editor, then kept
+    [Export] public TimeSpanResource Cooldown { get; set; }
+    [Export] public MinMaxFloat SpawnRadius { get; set; }
+    [Export] public NullableFloat SpeedOverride { get; set; } // Unset unless enabled in the inspector
+
+    public override void _Ready()
+    {
+        Guid id = SpawnerId;
+        TimeSpan cooldown = Cooldown;
+        float? speedOverride = SpeedOverride;
+        var radius = GD.RandRange(SpawnRadius.Min, SpawnRadius.Max);
+    }
+}
+```

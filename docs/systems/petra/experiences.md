@@ -21,6 +21,51 @@ There are currently two core types of built-in objectives within the system, tho
 
 Events will be triggered as a player engages with the experiences. Each experience is given a context that is handled internally by the core logic service and is used to start, stop, or retrieve insights into the current state of the experience being undertaken. Applications can listen to the event hooks to quickly respond to a variety of user engagement with an experience or other changes that occur during the runtime of the experience.
 
+### Example
+
+```csharp
+services.AddExperiences();
+
+public class MiningChallenge : IExperienceChallenge
+{
+    private readonly IChallengeObjective[] _objectives =
+    [
+        CounterParameters.Goal("mine-ore", 10, parameters => parameters.WithTags(["ore"])).ToObjective(),
+        TimerParameters.Alarm("cave-in", TimeSpan.FromMinutes(5)).ToObjective() // Fails if the timer runs out
+    ];
+
+    public string Id => "mining";
+    public string Name => "Strike the Vein";
+    public string? Description => "Mine 10 ore before the cave collapses";
+
+    public IReadOnlyList<IChallengeObjective> GetObjectives(IExperienceTransitionContext context) => _objectives;
+}
+
+public class MinersQuest : IExperience
+{
+    public Guid Id { get; } = Guid.NewGuid();
+    public string Name => "The Miner's Quest";
+    public string? Description => null;
+    public bool IsRequired => false;
+    public bool IsSecret => false;
+    public ExperienceStopBehavior StopBehavior => ExperienceStopBehavior.Pause;
+
+    public IExperienceEnumerator GetEnumerator() => new SequentialChallengeEnumerator([new MiningChallenge()]);
+}
+
+var experiences = serviceProvider.GetRequiredService<IExperienceService>();
+experiences.OnExperienceEvent += experienceEvent => UpdateQuestLog(experienceEvent);
+
+var quest = experiences.Add(new MinersQuest());
+quest.Start();
+
+// From game code, as things happen
+experiences.ProcessEvent(CounterEvent.For(1, tags: ["ore"]));
+
+// Every frame, to advance timer objectives
+experiences.Update(deltaTime);
+```
+
 ### Godot 
 
 The Godot integration provides several scripts and other files to configure and setup experiences via the Godot editor. Additionally, the godot implementations are setup to allow creation via constructors independent of the editor if it is easier to create those via code rather than through an editor directly

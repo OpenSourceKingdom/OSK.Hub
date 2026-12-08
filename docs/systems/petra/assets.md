@@ -33,6 +33,35 @@ Further, the library provides cache handling for instantiators that are used fre
 
 Note: while caching and other helpful logic are only useable by passing in asset identifiers, they are not required to use the asset system. The asset system can be used to instantiate any standard object the integration engine/application supports, but you will lose information relating to the descriptor meta data, caching, and other potentially useful logic.
 
+### Example
+
+```csharp
+services.AddAssets();
+services.AddSingleton<IAssetManager, MyAssetManager>(); // Required: provided by an engine integration, or your own
+
+var assets = serviceProvider.GetRequiredService<IAssetService>();
+await assets.InitializeAsync(new AssetServiceOptions
+{
+    InstantiatorIdleDisposalTimeout = TimeSpan.FromMinutes(2) // Free cached instantiators that go unused
+});
+
+// Every frame
+assets.Update(deltaTime);
+
+// Browse descriptors without loading the assets, e.g. for a build menu
+var vehicles = assets.GetEntityDescriptors(new AssetSearchOptions().WithTagFilter("unit", "vehicle"));
+
+// Instantiate from a typed descriptor
+Tank tank = assets.Instantiate(tankDescriptor, spawnTransform);
+
+// Load a level in the background
+var loadContext = assets.LoadModule(new ModuleLoadParameters("Level01"));
+if (loadContext is not null)
+{
+    loadContext.LoadEvent += loadEvent => loadingScreen.Show(loadEvent);
+}
+```
+
 ### Godot
 
 The Godot implementation provides an `AssetManager` and numerous configuration data objects to add various asset packages, collections, modules, and entities using the editor.
