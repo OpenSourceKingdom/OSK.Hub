@@ -32,6 +32,8 @@
       url: /docs/systems/petra/experiences
     - page-id: Acquisitions
       url: /docs/systems/petra/acquisitions
+    - page-id: Engagements
+      url: /docs/systems/petra/engagements
     - page-id: Roadmap
       url: /docs/systems/petra/roadmap
 
