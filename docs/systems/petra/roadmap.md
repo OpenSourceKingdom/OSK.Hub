@@ -29,10 +29,10 @@ Petra has on-going development and will eventually encompass a large swath of ga
 - **Math** — Performs various math calculations, functions, and adjustments for economy games (e.g inflation logic)
 - **Experiences** — Handles creating and managing game quests, story, etc. style narratives and progressing a game through an experience
 - **Engagements** — Handles battle logic between multiple game entities (1v1, or multiple combatants) in various ways and determining damage incurred on or deflected from a target
+- **Abilities** — Handles executing in-game abilities and the effects they apply, including costs, cooldowns, targeting, stacking, and effects that last over time
 
 ### 🚧 In Progress/Alpha
 
-- **Ability/Effect Management** — System for defining and triggering in-game abilities and their effects. Handles targeting various game entities.
 - **Achievements** — Handles integrating with various achievement provides (Google, Apple, Steam, Xbox, etc.) and managing progress tracking of the achievements in an application
 - **Audio** — Provides a mechanism to create and run various audio files in a game application and tracking 3D sounds with game entities. 
 - **Settings** — A system that will handle storing, retrieving, and apply settings dynamically across types. Will provide UI capability for user interaction

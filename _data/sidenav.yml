@@ -32,6 +32,8 @@
       url: /docs/systems/petra/acquisitions
     - page-id: Engagements
       url: /docs/systems/petra/engagements
+    - page-id: Abilities
+      url: /docs/systems/petra/abilities
     - page-id: Framework
       title: Framework (Engine Integrations)
       url: /docs/systems/petra/framework
