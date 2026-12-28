@@ -1,7 +1,7 @@
 ---
 layout: default
-section-id: petra
-page-id: settings-godot
+section-id: petra-godot
+page-id: Settings
 ---
 
 # Settings: Godot
@@ -36,7 +36,7 @@ services.AddSettings<MyGameSettings, MyGameSettingsAdapter>();
 services.AddSingleton<ISettingComponentProvider>(settingsComponentProvider);
 ```
 
-See [Modules]({{ '/docs/systems/petra/modules.html' | relative_url }}) to use a DI container in Godot, and [Framework]({{ '/docs/systems/petra/framework.html' | relative_url }}) for how the package's files are added to your project.
+See [Modules]({{ '/docs/systems/petra/godot/modules.html' | relative_url }}) to use a DI container in Godot, and [Framework]({{ '/docs/systems/petra/godot/framework.html' | relative_url }}) for how the package's files are added to your project.
 
 ### Example: Settings Screen
 

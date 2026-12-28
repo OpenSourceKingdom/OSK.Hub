@@ -28,4 +28,13 @@ The engine integrations are how Petra itself uses the core libraries, not the on
 - **Replace** it with your own implementation of the core contracts
 - **Skip** it and call the core library directly from your own engine code
 
-Engine-specific setup, such as the Godot build process described in [Framework]({{ '/docs/systems/petra/framework.html' | relative_url }}), only applies when using that engine's integration packages.
+Engine-specific setup, such as the Godot build process described in [Framework]({{ '/docs/systems/petra/godot/framework.html' | relative_url }}), only applies when using that engine's integration packages.
+
+## Finding Your Way Around
+
+The docs are split the same way as the libraries. Use the dropdown above the sidebar to switch between them:
+
+- **Core Library**: what each library does and how to use it from any C# engine or application. Start here, as these concepts apply to every engine
+- **[Godot]({{ '/docs/systems/petra/godot/overview.html' | relative_url }})**: what the Godot integration adds to each library, and how to set it up
+
+Switching keeps you on the same library, or opens the overview if there is no matching page.

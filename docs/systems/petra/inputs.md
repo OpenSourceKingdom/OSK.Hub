@@ -7,9 +7,9 @@ page-id: Inputs
 # Inputs
 
 ### Links
-*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Inputs-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Inputs) [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Inputs-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Inputs)
+*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Inputs-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Inputs)
 
-*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Inputs-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Inputs) [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Inputs-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Inputs)
+*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Inputs-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Inputs)
 
 ## Summary
 
@@ -112,12 +112,4 @@ inputSystem.Notifier.Notify(deviceInputNotification);
 
 ## Engine Support
 
-### Godot
-
-Petra provides an integration with the Godot game engine. This is handled utilizing an input manager and configuring an input manager configuration in the Godot editor. Most of the core input manager logic is set within a base class that can be extended by different applications if the implementation provided is insufficient for some reason.
-
-To fully utilize this library in a godot scene:
-- Use a DI container and add required services using `AddGodotInputSystem` (see [Petra's Service Module](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Modules) to utilize a .NET native DI container for Godot)
-- Add an input manager to the scene (see `InputEventManager` for one such implementation)
-- Configure the input system for your scene's needs (local players, join behavior, action definitions, etc.)
-- Enjoy a .NET DI based input system within Godot!
+- [Godot]({{ '/docs/systems/petra/godot/inputs.html' | relative_url }}): An input manager that reads Godot input events, and resources to configure schemes and actions

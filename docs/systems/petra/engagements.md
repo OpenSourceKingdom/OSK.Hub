@@ -7,9 +7,9 @@ page-id: Engagements
 # Engagements
 
 ### Links
-*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Engagements-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Engagements) [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Engagements-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Engagements)
+*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Engagements-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Engagements)
 
-*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Engagements-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Engagements) [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Engagements-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Engagements)
+*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Engagements-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Engagements)
 
 ## Summary
 
@@ -61,6 +61,6 @@ var prediction = engagementSystem.PredictEngagement(
 
 See the [repository README](https://github.com/OpenSourceKingdom/OSK.Petra.Engagements) for how strikes are resolved, matchup options, and modifiers.
 
-### Godot
+## Engine Support
 
-The Godot integration provides a `DamageEvaluator` node that can be configured in the Godot editor with a damage effectiveness resource, defining how effective each damage source type is against each mitigator type along with default values for anything not configured.
+- [Godot]({{ '/docs/systems/petra/godot/engagements.html' | relative_url }}): A damage evaluator that is configured in the editor

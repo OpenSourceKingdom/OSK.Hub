@@ -1,5 +1,7 @@
 ﻿petra:
   title: Petra (BETA)
+  group: petra
+  label: Core Library
   pages:
     - page-id: Overview
       url: /docs/systems/petra/overview
@@ -17,8 +19,6 @@
 #          url: /docs/systems/petra/inputs/architecture
     - page-id: Logging
       url: /docs/systems/petra/logging
-    - page-id: Primitives
-      url: /docs/systems/petra/primitives
     - page-id: Provisions
       url: /docs/systems/petra/provisions
     - page-id: probability
@@ -36,15 +36,45 @@
       url: /docs/systems/petra/abilities
     - page-id: Settings
       url: /docs/systems/petra/settings
-      subpages:
-        - page-id: settings-godot
-          title: Godot
-          url: /docs/systems/petra/settings-godot
-    - page-id: Framework
-      title: Framework (Engine Integrations)
-      url: /docs/systems/petra/framework
     - page-id: Roadmap
       url: /docs/systems/petra/roadmap
+
+petra-godot:
+  title: Petra (BETA)
+  group: petra
+  label: Godot
+  pages:
+    - page-id: Overview
+      url: /docs/systems/petra/godot/overview
+    - page-id: Framework
+      url: /docs/systems/petra/godot/framework
+    - page-id: dependency-injection
+      title: Dependency Injection
+      url: /docs/systems/petra/godot/dependency-injection
+    - page-id: Modules
+      url: /docs/systems/petra/godot/modules
+    - page-id: Assets
+      url: /docs/systems/petra/godot/assets
+    - page-id: Inputs
+      url: /docs/systems/petra/godot/inputs
+    - page-id: Logging
+      url: /docs/systems/petra/godot/logging
+    - page-id: Primitives
+      url: /docs/systems/petra/godot/primitives
+    - page-id: Provisions
+      url: /docs/systems/petra/godot/provisions
+    - page-id: Math
+      url: /docs/systems/petra/godot/math
+    - page-id: Experiences
+      url: /docs/systems/petra/godot/experiences
+    - page-id: Acquisitions
+      url: /docs/systems/petra/godot/acquisitions
+    - page-id: Engagements
+      url: /docs/systems/petra/godot/engagements
+    - page-id: Abilities
+      url: /docs/systems/petra/godot/abilities
+    - page-id: Settings
+      url: /docs/systems/petra/godot/settings
 
 highlights:
   title: Highlights

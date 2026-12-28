@@ -188,6 +188,68 @@
   }
 
   /* --------------------------------
+     Dropdown to switch between the sections of a group (e.g. core library and engines)
+     -------------------------------- */
+
+  .sidebar-switcher {
+    position: relative;
+    margin: 0 12px 16px;
+    font-size: 14px;
+  }
+
+  .sidebar-switcher summary {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #adb5bd;
+    border-radius: 4px;
+    color: #212529;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sidebar-switcher summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sidebar-switcher summary::after {
+    content: "▾";
+  }
+
+  .sidebar-switcher ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 4px 0;
+    background: #ffffff;
+    border: 1px solid #adb5bd;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .sidebar-switcher li a {
+    display: block;
+    padding: 10px 12px;
+    color: #495057;
+    text-decoration: none;
+  }
+
+  .sidebar-switcher li a:hover {
+    background: #e9ecef;
+  }
+
+  .sidebar-switcher li.active a {
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+
+  /* --------------------------------
      Mobile: the sidebar collapses into a menu above the content
      -------------------------------- */
 
@@ -209,6 +271,10 @@
       display: none;
     }
 
+    .sidebar-switcher {
+      margin: 12px 16px 0;
+    }
+
     .sidebar-toggle {
       display: list-item;
       padding: 12px 16px;
@@ -228,6 +294,27 @@
 </style>
 
 <nav class="sidebar">
+  {% if section.group %}
+  <details class="sidebar-switcher">
+    <summary>{{ section.label }}</summary>
+    <ul>
+      {% for entry in site.data.sidenav %}
+        {% assign groupSection = entry[1] %}
+        {% if groupSection.group == section.group %}
+          {% comment %} Stay on the same topic if the other section has it, otherwise open its first page {% endcomment %}
+          {% assign target = groupSection.pages | where: "page-id", page.page-id | first %}
+          {% unless target %}
+            {% assign target = groupSection.pages | first %}
+          {% endunless %}
+          <li{% if entry[0] == sectionKey %} class="active"{% endif %}>
+            <a href="{{ target.url | relative_url }}">{{ groupSection.label }}</a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+
   <details class="sidebar-menu" open>
   <summary class="sidebar-toggle">
     {{ section.title }}
@@ -290,6 +377,13 @@
   if (window.matchMedia('(max-width: 768px)').matches) {
     document.querySelector('.sidebar-menu').open = false;
   }
+
+  document.addEventListener('click', function(event) {
+    const switcher = document.querySelector('.sidebar-switcher');
+    if (switcher && !switcher.contains(event.target)) {
+      switcher.open = false;
+    }
+  });
 </script>
 
 {% endif %}

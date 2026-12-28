@@ -7,9 +7,9 @@ page-id: Math
 # Math
 
 ### Links
-*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Math-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Math) [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Math-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Math)
+*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Math-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Math)
 
-*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Math_Formulas-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Math.Formulas) [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Math_Formulas-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Math.Formulas)
+*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Math_Formulas-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Math.Formulas)
 
 ## Summary
 
@@ -32,6 +32,6 @@ var scaler = new ProvisionScaler(new ExponentialFormula(1.1), ScalingMode.Multip
 IEnumerable<Provision> nextCost = scaler.Scale([new Provision(gold, 100)], count: unitsOwned);
 ```
 
-### Godot
+## Engine Support
 
-A Godot integration exists to allow setting formulas as resources with the inspector
+- [Godot]({{ '/docs/systems/petra/godot/math.html' | relative_url }}): Resources to configure formulas in the inspector

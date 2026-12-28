@@ -7,9 +7,9 @@ page-id: Experiences
 # Experiences
 
 ### Links
-*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Experiences-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Experiences) [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Experiences-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Experiences)
+*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Experiences-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Experiences)
 
-*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Experiences-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Experiences) [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Experiences-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Experiences)
+*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Experiences-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Experiences)
 
 ## Summary
 
@@ -66,6 +66,6 @@ experiences.ProcessEvent(CounterEvent.For(1, tags: ["ore"]));
 experiences.Update(deltaTime);
 ```
 
-### Godot 
+## Engine Support
 
-The Godot integration provides several scripts and other files to configure and setup experiences via the Godot editor. Additionally, the godot implementations are setup to allow creation via constructors independent of the editor if it is easier to create those via code rather than through an editor directly
+- [Godot]({{ '/docs/systems/petra/godot/experiences.html' | relative_url }}): Resources to configure experiences, challenges, and objectives in the editor
