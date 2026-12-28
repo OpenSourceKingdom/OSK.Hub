@@ -30,12 +30,12 @@ Petra has on-going development and will eventually encompass a large swath of ga
 - **Experiences** — Handles creating and managing game quests, story, etc. style narratives and progressing a game through an experience
 - **Engagements** — Handles battle logic between multiple game entities (1v1, or multiple combatants) in various ways and determining damage incurred on or deflected from a target
 - **Abilities** — Handles executing in-game abilities and the effects they apply, including costs, cooldowns, targeting, stacking, and effects that last over time
+- **Settings** — Handles storing, retrieving, validating, and applying game settings, with UI components that let players view and change them
 
 ### 🚧 In Progress/Alpha
 
 - **Achievements** — Handles integrating with various achievement provides (Google, Apple, Steam, Xbox, etc.) and managing progress tracking of the achievements in an application
 - **Audio** — Provides a mechanism to create and run various audio files in a game application and tracking 3D sounds with game entities. 
-- **Settings** — A system that will handle storing, retrieving, and apply settings dynamically across types. Will provide UI capability for user interaction
 - **Vision Maps** — Performs sight visibility calculations for game entities and teams of players, as well as rendering visibility for fog of war and minimap scenarios
 - **Game Runtime** — Provides information about the game runtime as well as helpful game managers to facilitate managing various aspects of a game
 - **Contributions** — Support library to handle defining and displaying credits/contributions of individuals/organizations
@@ -44,9 +44,4 @@ Petra has on-going development and will eventually encompass a large swath of ga
 
 - **In-App Purchasing** — unified game store logic for engine agnostic APIs
 - **Game AI** — More a defining category, but aspects of smart opponent are being considered
-
-### 💭 Under Consideration
-
-Ideas being weighed that are not yet committed to.
-
-- **Repository Consolidation** — Moving the Petra libraries and their engine integrations from separate repositories into a single repository, to make the codebase easier to browse, contribute to, and change across libraries. Packages would continue to be published individually, so this would not change how they are consumed.
+- **Repository Consolidation** — Moving each Petra domain's core library and engine integrations from separate repositories into one repository per domain, to make the codebase easier to browse, contribute to, and change across libraries. Settings is the first domain set up this way, and the existing ones will follow. Packages will continue to be published individually, so this does not change how they are consumed.
