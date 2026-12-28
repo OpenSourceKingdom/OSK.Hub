@@ -91,6 +91,15 @@
       user-select: none;
     }
 
+    /* Parent sections with their own page */
+    .sidebar li.sidebar-group.has-children > a.sidebar-group-title {
+      cursor: pointer;
+    }
+
+    .sidebar li.sidebar-group.has-children:not(.active) > a.sidebar-group-title:hover {
+      background: #4a5678;
+    }
+
     /* Non-subpage items — lighter version of subpage parent color */
     .sidebar li.sidebar-group:not(.has-children) > a.sidebar-group-title {
       background: #8189a6 !important;
@@ -239,9 +248,15 @@
 
         <li class="sidebar-group has-children{% if page.url == sectionPage.url %} active{% endif %}">
 
+          {% if sectionPage.url %}
+          <a href="{{ sectionPage.url | relative_url }}" class="sidebar-group-title">
+            {{ sectionPage.title | default: sectionPage.page-id }}
+          </a>
+          {% else %}
           <div class="sidebar-group-title">
             {{ sectionPage.title | default: sectionPage.page-id }}
           </div>
+          {% endif %}
 
           <ul>
             {% for subpage in sectionPage.subpages %}

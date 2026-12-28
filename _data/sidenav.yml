@@ -34,6 +34,12 @@
       url: /docs/systems/petra/engagements
     - page-id: Abilities
       url: /docs/systems/petra/abilities
+    - page-id: Settings
+      url: /docs/systems/petra/settings
+      subpages:
+        - page-id: settings-godot
+          title: Godot
+          url: /docs/systems/petra/settings-godot
     - page-id: Framework
       title: Framework (Engine Integrations)
       url: /docs/systems/petra/framework
