@@ -8,10 +8,8 @@ page-id: Assets
 
 ### Links
 *Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Assets-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Assets)
-  [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Assets-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Assets)
 
 *Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Assets-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Assets)
-  [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Assets-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Assets)
 
 ## Summary
 
@@ -62,8 +60,6 @@ if (loadContext is not null)
 }
 ```
 
-### Godot
+## Engine Support
 
-The Godot implementation provides an `AssetManager` and numerous configuration data objects to add various asset packages, collections, modules, and entities using the editor.
-
-A `GameAssetPackage` is an entire package of assets that can be used within the game application. An asset package can be pulled in via the standard asset configuration (e.g. base game assets) or via asset manager discovery of assets pulled in via DLC, In-App purchasing, or other means. Each package will define the collections it possesses as well as the assets that belong to those collections.
+- [Godot]({{ '/docs/systems/petra/godot/assets.html' | relative_url }}): An asset manager, along with resources to configure packages, collections, modules, and entities

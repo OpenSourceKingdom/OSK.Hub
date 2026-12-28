@@ -1,7 +1,7 @@
 ---
 layout: default
-section-id: petra
-page-id: primitives
+section-id: petra-godot
+page-id: Primitives
 ---
 
 # Primitives
@@ -15,11 +15,9 @@ page-id: primitives
 
 Primitives is not currently an agnostic library, but an engine specific integration for the Petra framework. This is meant to mainly aid in configuration or similar needs when .NET standard data structures can not be inherently utilized in various game editors.
 
-### Godot Integration
+The Godot integration provides a way to create Timespans, automatic Guid identifiers, and various nullable style data types.
 
-The Godot integraion provides a way to create Timespans, automatic Guid identifiers, and various nullable style data types.
-
-#### Example
+### Example
 
 ```csharp
 public partial class Spawner : Node

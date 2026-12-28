@@ -8,10 +8,8 @@ page-id: Modules
 
 ### Links
 *Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Modules-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Modules)
-  [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Modules-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Modules)
 
 *Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Modules-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Modules)
-  [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Modules-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Modules)
 
 ## Summary
 
@@ -35,8 +33,6 @@ levelModule.Initialize(levelServices);
 
 Pass `useAsPrimaryProvider: true` to the builder to reverse that order, so the parent's registrations win.
 
-### Godot Integration
+## Engine Support
 
-The godot integration offers a `GameModuleBootstrapper` tool to help initialize `IServiceModule` instances within Godot's runtime.
-
-A consumer wanting to utilize Petra's built-in capabilities will want to use the `GameModule` or `GameServiceModule` scripts alongside the bootstrapper.
+- [Godot]({{ '/docs/systems/petra/godot/modules.html' | relative_url }}): Modules as scene nodes, and a bootstrapper that sets up their services

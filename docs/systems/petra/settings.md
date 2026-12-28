@@ -100,4 +100,4 @@ See the [Settings documentation](https://opensourcekingdom.github.io/OSK.Petra.S
 
 ## Engine Support
 
-- [Godot]({{ '/docs/systems/petra/settings-godot.html' | relative_url }}): UI components that show settings to players, such as toggles, sliders, and dropdowns
+- [Godot]({{ '/docs/systems/petra/godot/settings.html' | relative_url }}): UI components that show settings to players, such as toggles, sliders, and dropdowns
