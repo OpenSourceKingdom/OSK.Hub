@@ -31,10 +31,10 @@ Petra has on-going development and will eventually encompass a large swath of ga
 - **Engagements** — Handles battle logic between multiple game entities (1v1, or multiple combatants) in various ways and determining damage incurred on or deflected from a target
 - **Abilities** — Handles executing in-game abilities and the effects they apply, including costs, cooldowns, targeting, stacking, and effects that last over time
 - **Settings** — Handles storing, retrieving, validating, and applying game settings, with UI components that let players view and change them
+- **Achievements** — Handles tracking achievements, including prerequisites, milestones, and saved progress, and can keep a platform up to date. Packages for specific platforms (Steam, Google Play, Apple Game Center, etc.) are not available yet
 
 ### 🚧 In Progress/Alpha
 
-- **Achievements** — Handles integrating with various achievement provides (Google, Apple, Steam, Xbox, etc.) and managing progress tracking of the achievements in an application
 - **Audio** — Provides a mechanism to create and run various audio files in a game application and tracking 3D sounds with game entities. 
 - **Vision Maps** — Performs sight visibility calculations for game entities and teams of players, as well as rendering visibility for fog of war and minimap scenarios
 - **Game Runtime** — Provides information about the game runtime as well as helpful game managers to facilitate managing various aspects of a game
