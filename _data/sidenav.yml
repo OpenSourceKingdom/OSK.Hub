@@ -38,6 +38,8 @@
       url: /docs/systems/petra/settings
     - page-id: Achievements
       url: /docs/systems/petra/achievements
+    - page-id: Audio
+      url: /docs/systems/petra/audio
     - page-id: Roadmap
       url: /docs/systems/petra/roadmap
 
@@ -79,6 +81,8 @@ petra-godot:
       url: /docs/systems/petra/godot/settings
     - page-id: Achievements
       url: /docs/systems/petra/godot/achievements
+    - page-id: Audio
+      url: /docs/systems/petra/godot/audio
 
 highlights:
   title: Highlights
