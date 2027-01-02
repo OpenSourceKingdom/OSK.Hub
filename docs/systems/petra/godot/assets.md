@@ -7,7 +7,7 @@ page-id: Assets
 # Assets: Godot
 
 ### Links
-*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Assets-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Assets)
+*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Assets-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Assets/tree/main/src/OSK.Petra.Godot.Assets)
 
 *Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Assets-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Assets)
 
@@ -22,6 +22,6 @@ The following are key components to the integration library:
 - `Node2DAssetDescriptor<TNode>` and `Node3DAssetDescriptor<TNode>`: Base resources to describe your own 2D and 3D entities
 - `ModuleAssetDescriptor`: Describes a module, such as a level
 - `AssetScene2DReference`, `AssetScene3DReference`, `AssetPath2DReference`, and `AssetPath3DReference`: Refer to an asset by its scene or by its path
-- `SimpleLoadScreen`: A basic load screen with a background image, description, and progress bar for modules that load in the background
+- `SimpleLoadScreen`: A basic load screen with a background image, description, and progress bar, which is shown when a module is replaced. It can also wait for any user input before showing the module
 
-Use `AddGodotAssets` to add the asset system to the DI container, and register your `AssetManager` node as the `IAssetManager`. Modules are loaded in several steps using [Workflows]({{ '/docs/systems/highlights/workflows.html' | relative_url }}), which `AddGodotAssets` also registers.
+Use `AddGodotAssets` to add the asset system to the DI container, and register your `AssetManager` node as the `IAssetManager`. Initialize the module in `_EnterTree`, as the node already needs its services when it enters the scene tree. Modules are loaded in several steps using [Workflows]({{ '/docs/systems/highlights/workflows.html' | relative_url }}), which `AddGodotAssets` also registers.

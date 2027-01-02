@@ -60,6 +60,8 @@ if (loadContext is not null)
 }
 ```
 
+See the [Assets documentation](https://opensourcekingdom.github.io/OSK.Petra.Assets/docs/overview.html) for describing and searching assets, loading modules, load screens, and the API reference.
+
 ## Engine Support
 
 - [Godot]({{ '/docs/systems/petra/godot/assets.html' | relative_url }}): An asset manager, along with resources to configure packages, collections, modules, and entities

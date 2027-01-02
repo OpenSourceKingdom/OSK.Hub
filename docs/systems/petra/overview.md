@@ -30,6 +30,8 @@ The engine integrations are how Petra itself uses the core libraries, not the on
 
 Engine-specific setup, such as the Godot build process described in [Framework]({{ '/docs/systems/petra/godot/framework.html' | relative_url }}), only applies when using that engine's integration packages.
 
+Each library has a single repository, `OSK.Petra.{LibraryName}`, which contains its core library and its engine integrations. They are published as separate packages, so you only add the ones you need. The exception is [Dependency Injection]({{ '/docs/systems/petra/godot/dependency-injection.html' | relative_url }}), as its Godot extensions have their own repository.
+
 ## Finding Your Way Around
 
 The docs are split the same way as the libraries. Use the dropdown above the sidebar to switch between them:
@@ -38,3 +40,5 @@ The docs are split the same way as the libraries. Use the dropdown above the sid
 - **[Godot]({{ '/docs/systems/petra/godot/overview.html' | relative_url }})**: what the Godot integration adds to each library, and how to set it up
 
 Switching keeps you on the same library, or opens the overview if there is no matching page.
+
+Most libraries also have their own documentation site with more details and the API reference, which is linked from their core page.

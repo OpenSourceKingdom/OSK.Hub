@@ -59,7 +59,7 @@ var prediction = engagementSystem.PredictEngagement(
     new ScenarioPredictionOptions { SampleAmount = 100 });
 ```
 
-See the [repository README](https://github.com/OpenSourceKingdom/OSK.Petra.Engagements) for how strikes are resolved, matchup options, and modifiers.
+See the [Engagements documentation](https://opensourcekingdom.github.io/OSK.Petra.Engagements/docs/overview.html) for how strikes are resolved, matchup options, modifiers, and the API reference.
 
 ## Engine Support
 

@@ -9,7 +9,7 @@ page-id: Modules
 ### Links
 *Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Modules-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Modules)
 
-*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Modules-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Modules)
+*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Modules-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Modules) [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Module_Services-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Modules.Services) [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Module_Json_Configuration-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Modules.Services.Configuration.Json)
 
 ## Summary
 
@@ -32,6 +32,8 @@ levelModule.Initialize(levelServices);
 ```
 
 Pass `useAsPrimaryProvider: true` to the builder to reverse that order, so the parent's registrations win.
+
+See the [Modules documentation](https://opensourcekingdom.github.io/OSK.Petra.Modules/docs/overview.html) for parent modules, sharing registrations, configuration, connecting other engines, and the API reference.
 
 ## Engine Support
 

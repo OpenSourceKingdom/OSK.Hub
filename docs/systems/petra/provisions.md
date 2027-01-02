@@ -42,6 +42,8 @@ var refund = ProvisionCalculator.CalculateMultiplierAdjustedRecovery(barracksCos
 bank.Add(refund.RecoveredProvisions.Values);
 ```
 
+See the [Provisions documentation](https://opensourcekingdom.github.io/OSK.Petra.Provisions/docs/overview.html) for more details and the API reference.
+
 ## Engine Support
 
 - [Godot]({{ '/docs/systems/petra/godot/provisions.html' | relative_url }}): Resources to define provisions and costs in the editor
