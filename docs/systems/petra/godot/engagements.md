@@ -7,7 +7,7 @@ page-id: Engagements
 # Engagements: Godot
 
 ### Links
-*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Engagements-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Engagements)
+*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Engagements-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Engagements/tree/main/src/OSK.Petra.Godot.Engagements)
 
 *Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Engagements-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Engagements)
 

@@ -9,7 +9,7 @@ page-id: Inputs
 ### Links
 *Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Inputs-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Inputs)
 
-*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Inputs-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Inputs)
+*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Inputs-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Inputs) [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Inputs_Abstractions-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Inputs.Abstractions) [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Inputs_Configuration-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Extensions.Petra.Inputs.Configuration) [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Inputs_Devices-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Extensions.Petra.Inputs.Devices)
 
 ## Summary
 
@@ -46,8 +46,8 @@ The core logic provides an input system that is capable of processing various ca
 - `IDeviceCatalogProvider`: The device catalog encompasses all the devices and topologies that the input system supports. When building an input system, the application provides a collection of device providers, which can contain information on any number of devices, topologies, and input support. The device catalog is utilized to consolidate this data into a single place that can be used to quickly get information relating to any device, topology, etc. This is especially helpful for scheme editing or similar support.
 
 Petra's input system comes with some input capabilities built-in and will be updated as the need arises to include others:
-- `PowerInputCapability`: Processes power information for inputs that provide ON/OFF or continuous style applied power information
-- `PointerInputCapability`: Processes pointer style input motion and related data
+- `PowerCapability`: Processes power information for inputs that provide ON/OFF or continuous style applied power information
+- `PointerCapability`: Processes pointer style input motion and related data
 
 Each capability will add various InputDetails and/or InputFeatures that can be used during action execution by an application responding to an input as it may need.
 
@@ -70,7 +70,7 @@ The device extensions serves primarily to define concrete and/or base implementa
 
 ### Example
 
-Actions are plain methods on a class you register in DI. Any public `void` method taking an `IInputEventContext` becomes an action, triggered on `InputPhase.Start` unless `[InputAction]` says otherwise.
+Actions are plain methods on a class you register in DI. Any public `void` method taking an `IInputEventContext` becomes an action, triggered on `InputPhase.Start` unless `[InputAction]` says otherwise. `Start` and `End` run once, when the input is pressed and released. `Active` runs on every update, once the input has been held for a short time (0.1 seconds by default).
 
 ```csharp
 public class OnFootActions(IPlayerController player)
@@ -109,6 +109,8 @@ inputSystem.Update(deltaTime);
 // The engine integration turns engine input events into notifications
 inputSystem.Notifier.Notify(deviceInputNotification);
 ```
+
+See the [Inputs documentation](https://opensourcekingdom.github.io/OSK.Petra.Inputs/docs/overview.html) for players and devices, rebinding, showing which button to press, notifications, and the API reference.
 
 ## Engine Support
 

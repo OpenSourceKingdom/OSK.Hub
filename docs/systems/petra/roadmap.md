@@ -44,4 +44,3 @@ Petra has on-going development and will eventually encompass a large swath of ga
 
 - **In-App Purchasing** — unified game store logic for engine agnostic APIs
 - **Game AI** — More a defining category, but aspects of smart opponent are being considered
-- **Repository Consolidation** — Moving each Petra domain's core library and engine integrations from separate repositories into one repository per domain, to make the codebase easier to browse, contribute to, and change across libraries. Settings is the first domain set up this way, and the existing ones will follow. Packages will continue to be published individually, so this does not change how they are consumed.

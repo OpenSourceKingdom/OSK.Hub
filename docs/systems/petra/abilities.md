@@ -81,7 +81,7 @@ if (abilities.TryGetHandler(fireball.Id, out var handler))
 abilitySystem.Update(deltaTime);
 ```
 
-See the [repository README](https://github.com/OpenSourceKingdom/OSK.Petra.Abilities) for how an execution runs step by step, showing timers, stacking, and blocking abilities.
+See the [Abilities documentation](https://opensourcekingdom.github.io/OSK.Petra.Abilities/docs/overview.html) for how an execution runs step by step, showing timers, stacking, blocking abilities, and the API reference.
 
 ## Engine Support
 

@@ -7,7 +7,7 @@ page-id: Inputs
 # Inputs: Godot
 
 ### Links
-*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Inputs-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Inputs)
+*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Inputs-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Inputs/tree/main/src/OSK.Petra.Godot.Inputs)
 
 *Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Inputs-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Inputs)
 
@@ -27,7 +27,8 @@ There are also extensions for `IInputEventContext` that help with pointers, such
 ## Setup
 
 To fully utilize this library in a godot scene:
-- Use a DI container and add required services using `AddGodotInputSystem` (see [Modules]({{ '/docs/systems/petra/godot/modules.html' | relative_url }}) to utilize a .NET native DI container for Godot)
+- Use a DI container and add required services using `AddLogging` and `AddGodotInputSystem`, along with the classes that contain your actions (see [Modules]({{ '/docs/systems/petra/godot/modules.html' | relative_url }}) to utilize a .NET native DI container for Godot)
+- Initialize the module in `_EnterTree`, as the input manager already needs its services when it enters the scene tree
 - Add an input manager to the scene (see `InputEventManager` for one such implementation)
 - Configure the input system for your scene's needs (local players, join behavior, action definitions, etc.)
 - Enjoy a .NET DI based input system within Godot!

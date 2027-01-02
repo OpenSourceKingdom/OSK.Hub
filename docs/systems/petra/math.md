@@ -9,7 +9,7 @@ page-id: Math
 ### Links
 *Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Petra_Math-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Math)
 
-*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Math_Formulas-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Math.Formulas)
+*Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Math_Formulas-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Math.Formulas) [![NuGet](https://img.shields.io/badge/NuGet-View_Petra_Math_Provisions-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Extensions.Petra.Math.Provisions)
 
 ## Summary
 
@@ -31,6 +31,8 @@ rewardTier.Calculate(12); // 2
 var scaler = new ProvisionScaler(new ExponentialFormula(1.1), ScalingMode.Multiply);
 IEnumerable<Provision> nextCost = scaler.Scale([new Provision(gold, 100)], count: unitsOwned);
 ```
+
+See the [Math documentation](https://opensourcekingdom.github.io/OSK.Petra.Math/docs/overview.html) for each formula, the scaling modes, and the API reference.
 
 ## Engine Support
 

@@ -7,7 +7,7 @@ page-id: Math
 # Math: Godot
 
 ### Links
-*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Math-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Math)
+*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Math-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Math/tree/main/src/OSK.Petra.Godot.Math.Formulas)
 
 *Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Math_Formulas-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Math.Formulas)
 

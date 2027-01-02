@@ -61,7 +61,8 @@ To add or update a library:
 - Add the core page to `docs/systems/petra/` and to the `petra` section in `_data/sidenav.yml`. Keep engine specific details out of it
 - If the library has an engine integration, add a page with the **same file name and `page-id`** to that engine's directory and section. Only cover what the integration adds, and link to the core page for the concepts
 - Link to each engine page from an `Engine Support` section at the end of the core page
-- Only link the source and packages that a page is about, i.e. the core page does not link to the Godot package
+- Only link the source and packages that a page is about, i.e. the core page does not link to the Godot package. The core page links to the repository, and an engine page to the integration's folder in it, e.g. `OSK.Petra.Settings/tree/main/src/OSK.Petra.Godot.Settings`
+- If the library has its own documentation site, link to it from the core page, above the `Engine Support` section
 - Update the roadmap if the status of the library changed
 
 If something only exists for an engine (e.g. Godot's Framework and Primitives), only add it to that engine's section.

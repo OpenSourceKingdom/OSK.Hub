@@ -66,6 +66,8 @@ experiences.ProcessEvent(CounterEvent.For(1, tags: ["ore"]));
 experiences.Update(deltaTime);
 ```
 
+See the [Experiences documentation](https://opensourcekingdom.github.io/OSK.Petra.Experiences/docs/overview.html) for more details and the API reference.
+
 ## Engine Support
 
 - [Godot]({{ '/docs/systems/petra/godot/experiences.html' | relative_url }}): Resources to configure experiences, challenges, and objectives in the editor

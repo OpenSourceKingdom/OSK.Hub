@@ -7,7 +7,7 @@ page-id: Abilities
 # Abilities: Godot
 
 ### Links
-*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Abilities-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Abilities)
+*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Abilities-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Abilities/tree/main/src/OSK.Petra.Godot.Abilities)
 
 *Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Abilities-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Abilities)
 

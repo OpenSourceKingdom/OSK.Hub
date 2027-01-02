@@ -7,7 +7,7 @@ page-id: Experiences
 # Experiences: Godot
 
 ### Links
-*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Experiences-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Godot.Experiences)
+*Source*: [![GitHub](https://img.shields.io/badge/GitHub-View_Godot_Experiences-black?style=flat&logo=github)](https://github.com/OpenSourceKingdom/OSK.Petra.Experiences/tree/main/src/OSK.Petra.Godot.Experiences)
 
 *Packages*: [![NuGet](https://img.shields.io/badge/NuGet-View_Godot_Experiences-blue?style=flat&logo=nuget)](https://www.nuget.org/packages/OSK.Petra.Godot.Experiences)
 

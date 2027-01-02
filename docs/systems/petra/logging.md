@@ -43,6 +43,8 @@ foreach (var entry in page.Data)
 }
 ```
 
+See the [Logging documentation](https://opensourcekingdom.github.io/OSK.Petra.Logging/docs/overview.html) for choosing what is logged, custom log sinks, showing logs in the game, and the API reference.
+
 ## Engine Support
 
 - [Godot]({{ '/docs/systems/petra/godot/logging.html' | relative_url }}): Logs to the Godot console, with custom colors and formats
